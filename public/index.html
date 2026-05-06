@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NutriFit AI Ultra is an AI/ML powered food and health app with meal planning, pixel food animations, pantry intelligence, recipe generation, risk insights, AI coach and healthy food discovery." />
+  <title>NutriFit AI Ultra | Food & Health Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="orbCanvas" aria-hidden="true"></canvas>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="hero">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#"><span class="logo">✦</span><span>NutriFit <b>AI Ultra</b></span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#planner">AI Plan</a>
+        <a href="#pixelLab">Pixel Lab</a>
+        <a href="#pantry">Pantry AI</a>
+        <a href="#recipe">Recipe AI</a>
+        <a href="#risk">Health Twin</a>
+        <a href="#coach">AI Coach</a>
+      </div>
+    </nav>
+
+    <section class="hero-grid">
+      <div class="hero-copy reveal">
+        <p class="badge">Gemini AI • ML-style prediction • Pixel food animation • Google Cloud Run</p>
+        <h1>The food intelligence cockpit that turns daily eating into a smart health mission.</h1>
+        <p class="subtitle">Generate meal plans, build a health twin, animate food icons from particles, scan pantry items, compare meals, optimize groceries and chat with an AI nutrition coach.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#planner">Launch Health Twin</a>
+          <a class="btn secondary" href="#pixelLab">Open Pixel Food Lab</a>
+        </div>
+        <div class="trust-row" aria-label="Feature highlights">
+          <span>✓ Secure APIs</span><span>✓ Accessible UI</span><span>✓ AI fallback mode</span><span>✓ Tested backend</span>
+        </div>
+      </div>
+
+      <aside class="glass-card hero-card reveal" aria-label="Live app dashboard preview">
+        <div class="pulse-ring"></div>
+        <div class="card-top"><p class="badge small">Live Health Twin</p><span id="syncState">Synced</span></div>
+        <h2 id="dashboardName">Today’s Smart Goals</h2>
+        <div class="radial-wrap">
+          <div class="radial"><span id="wellnessValue">88</span><small>Wellness</small></div>
+          <div class="spark"><canvas id="sparkCanvas" width="240" height="90" aria-label="Weekly wellness trend"></canvas></div>
+        </div>
+        <div class="metric"><span>Protein</span><strong id="heroProtein">85g</strong></div>
+        <div class="metric"><span>Water</span><strong id="heroWater">2.5L</strong></div>
+        <div class="metric"><span>Steps</span><strong id="heroSteps">10000</strong></div>
+        <div class="mission-pill" id="missionPill">Mission: high-protein breakfast</div>
+      </aside>
+    </section>
+  </header>
+
+  <main id="main">
+    <section class="section feature-strip" aria-label="Product features">
+      <article class="mini-card reveal"><span>🧠</span><h3>AI Meal Planner</h3><p>Gemini-powered plans with safe local fallback.</p></article>
+      <article class="mini-card reveal"><span>🍱</span><h3>Pixel Food Lab</h3><p>Particles form food icons and dismantle in real time.</p></article>
+      <article class="mini-card reveal"><span>🛒</span><h3>Pantry Intelligence</h3><p>Turn home ingredients into meals and grocery gaps.</p></article>
+      <article class="mini-card reveal"><span>📊</span><h3>Health Twin</h3><p>Risk, habit missions and weekly wellness trend.</p></article>
+    </section>
+
+    <section class="section" id="pixelLab">
+      <div class="section-title reveal">
+        <p class="badge">Animated food intelligence</p>
+        <h2>Pixel Food Lab</h2>
+        <p>Choose an icon. Tiny glowing pixels assemble into food and then dismantle themselves like a futuristic nutrition scanner.</p>
+      </div>
+      <div class="pixel-grid">
+        <div class="glass-card pixel-stage reveal">
+          <canvas id="foodPixelCanvas" width="620" height="380" aria-label="Animated pixel food icon"></canvas>
+          <div class="scanner-line" aria-hidden="true"></div>
+        </div>
+        <div class="glass-card reveal control-card">
+          <label>Food icon
+            <select id="foodIconSelect">
+              <option value="apple">Apple</option>
+              <option value="bowl">Healthy Bowl</option>
+              <option value="burger">Burger Warning</option>
+              <option value="water">Water Drop</option>
+              <option value="protein">Protein Bar</option>
+            </select>
+          </label>
+          <label>Animation mode
+            <select id="pixelModeSelect">
+              <option value="assemble">Assemble + Dismantle</option>
+              <option value="orbit">Neural Orbit</option>
+              <option value="pulse">Health Pulse</option>
+            </select>
+          </label>
+          <button class="btn primary full" id="pixelReplayBtn">Replay Animation</button>
+          <p class="muted">This is pure frontend canvas magic — it makes your product instantly look premium in demo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="planner">
+      <div class="section-title reveal">
+        <p class="badge">AI health profile</p>
+        <h2>Personalized Meal Planner</h2>
+        <p>Enter basic details once. The dashboard, risk engine, weekly plan, pantry AI and coach adapt to this profile.</p>
+      </div>
+
+      <div class="panel-grid">
+        <form class="glass-card form-card reveal" id="profileForm" aria-label="Health profile form">
+          <div class="form-row"><label>Name <input name="name" type="text" placeholder="Your name" value="Rewant"></label><label>Age <input required name="age" type="number" min="10" max="100" value="21"></label></div>
+          <div class="form-row"><label>Gender <select name="gender"><option value="male">Male</option><option value="female">Female</option></select></label><label>Goal <select name="goal"><option value="maintain">Maintain</option><option value="fat-loss">Fat Loss</option><option value="muscle-gain">Muscle Gain</option><option value="energy">More Energy</option><option value="budget">Budget Healthy</option></select></label></div>
+          <div class="form-row"><label>Height (cm) <input required name="height" type="number" min="90" max="230" value="170"></label><label>Weight (kg) <input required name="weight" type="number" min="25" max="250" value="65"></label></div>
+          <div class="form-row"><label>Activity <select name="activity"><option value="sedentary">Sedentary</option><option value="light">Light</option><option selected value="moderate">Moderate</option><option value="active">Active</option><option value="athlete">Athlete</option></select></label><label>Diet <select name="diet"><option value="veg">Vegetarian</option><option value="non-veg">Non-veg</option><option value="vegan">Vegan</option><option value="jain">Jain</option></select></label></div>
+          <div class="form-row"><label>Budget <select name="budget"><option value="low">Student budget</option><option selected value="medium">Balanced</option><option value="premium">Premium</option></select></label><label>Cuisine <select name="cuisine"><option value="indian">Indian</option><option value="global">Global</option><option value="hostel">Hostel friendly</option><option value="quick">10-minute meals</option></select></label></div>
+          <label>Allergies / dislikes <input name="allergies" type="text" placeholder="nuts, dairy, none"></label>
+          <button class="btn primary full" type="submit">Generate AI Plan</button>
+        </form>
+
+        <section class="glass-card result-card reveal" aria-live="polite">
+          <div class="card-top"><h3>Your Results</h3><span class="chip" id="aiMode">AI Ready</span></div>
+          <div id="profileResult" class="result-grid"></div>
+          <div id="mealResult" class="meal-result empty-state">Fill the form and generate your plan.</div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section split" id="lens">
+      <div class="glass-card reveal">
+        <p class="badge">AI/ML Meal Lens</p>
+        <h2>Paste a meal or nutrition label</h2>
+        <p class="muted">Gemini analyzes it if API key is connected; otherwise local ML-style fallback runs.</p>
+        <form id="lensForm" class="mini-form" aria-label="Meal lens form">
+          <label>Meal / label text <textarea name="text" rows="6" required placeholder="Paneer wrap, 420 calories, 22g protein, 8g sugar, fried sauce..."></textarea></label>
+          <label>Analysis style <select name="style"><option value="quick">Quick verdict</option><option value="detailed">Detailed nutrition report</option><option value="student">Student-friendly swaps</option></select></label>
+          <button class="btn primary full" type="submit">Analyze with Meal Lens</button>
+        </form>
+      </div>
+      <div class="glass-card reveal terminal-card" aria-live="polite"><div class="terminal-dots"><span></span><span></span><span></span></div><h3>AI Nutrition Report</h3><pre id="lensResult">Waiting for meal text...</pre></div>
+    </section>
+
+    <section class="section split" id="score">
+      <div class="glass-card reveal">
+        <p class="badge">Instant nutrition model</p><h2>Food Health Score</h2>
+        <form id="foodForm" class="mini-form" aria-label="Food score form">
+          <label>Food name <input name="foodName" placeholder="e.g. Paneer wrap" required></label>
+          <div class="form-row"><label>Calories <input name="calories" type="number" value="320"></label><label>Protein (g) <input name="protein" type="number" value="18"></label></div>
+          <div class="form-row"><label>Sugar (g) <input name="sugar" type="number" value="5"></label><label>Fiber (g) <input name="fiber" type="number" value="4"></label></div>
+          <div class="form-row"><label>Sodium (mg) <input name="sodium" type="number" value="350"></label><label>Sat. Fat (g) <input name="saturatedFat" type="number" value="3"></label></div>
+          <label>Processing level <select name="processing"><option>low</option><option selected>moderate</option><option>high</option></select></label>
+          <button class="btn secondary full" type="submit">Analyze Food</button>
+        </form>
+      </div>
+      <div class="score-orb glass-card reveal" aria-live="polite"><div class="score-circle"><span id="scoreValue">--</span></div><h3 id="scoreLabel">Food score appears here</h3><p id="scoreAdvice">Add nutrition details to get personalized advice.</p><div id="swapList" class="swap-list"></div></div>
+    </section>
+
+    <section class="section" id="pantry">
+      <div class="section-title reveal"><p class="badge">Smart kitchen assistant</p><h2>Pantry AI + Grocery Optimizer</h2><p>Enter ingredients at home. The app finds meal ideas, missing items and a healthier shopping list.</p></div>
+      <div class="panel-grid">
+        <form id="pantryForm" class="glass-card form-card reveal" aria-label="Pantry intelligence form">
+          <label>Available ingredients <textarea name="ingredients" rows="5" required placeholder="rice, dal, paneer, tomato, curd, oats, banana..."></textarea></label>
+          <div class="form-row"><label>Meal type <select name="mealType"><option>breakfast</option><option selected>lunch</option><option>dinner</option><option>snack</option></select></label><label>Time limit <select name="timeLimit"><option value="10">10 min</option><option selected value="20">20 min</option><option value="40">40 min</option></select></label></div>
+          <button class="btn primary full" type="submit">Run Pantry AI</button>
+        </form>
+        <div class="glass-card reveal result-card" aria-live="polite"><h3>Pantry Intelligence Output</h3><div id="pantryResult" class="meal-result empty-state">Your pantry strategy will appear here.</div></div>
+      </div>
+    </section>
+
+    <section class="section split" id="recipe">
+      <div class="glass-card reveal">
+        <p class="badge">AI recipe engine</p><h2>Recipe Generator</h2>
+        <form id="recipeForm" class="mini-form" aria-label="Recipe generator form">
+          <div class="form-row"><label>Recipe goal <select name="goal"><option value="high protein">High protein</option><option value="fat loss">Fat loss</option><option value="budget">Budget healthy</option><option value="quick">Quick meal</option></select></label><label>Diet <select name="diet"><option>veg</option><option>non-veg</option><option>vegan</option><option>jain</option></select></label></div>
+          <label>Main ingredient <input name="mainIngredient" value="paneer" placeholder="paneer, chicken, tofu, dal"></label>
+          <button class="btn primary full" type="submit">Generate Recipe</button>
+        </form>
+      </div>
+      <div class="glass-card reveal recipe-card" aria-live="polite"><h3>Recipe Output</h3><div id="recipeResult" class="meal-result empty-state">Generate a recipe for macros, steps and plating.</div></div>
+    </section>
+
+    <section class="section" id="compare">
+      <div class="section-title reveal"><p class="badge">Decision intelligence</p><h2>Compare Two Meals</h2></div>
+      <div class="glass-card reveal compare-box">
+        <form id="compareForm" class="compare-form" aria-label="Meal comparison form">
+          <textarea name="mealA" required placeholder="Meal A: e.g. burger + fries + coke"></textarea>
+          <textarea name="mealB" required placeholder="Meal B: e.g. paneer bowl + salad + buttermilk"></textarea>
+          <button class="btn secondary" type="submit">Compare Choices</button>
+        </form>
+        <div id="compareResult" class="compare-result" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section" id="risk">
+      <div class="section-title reveal"><p class="badge">ML-style health twin</p><h2>Lifestyle Risk Predictor + Missions</h2><p>Not a diagnosis — estimates improvement opportunity using BMI, sleep, stress, hydration and meal habits.</p></div>
+      <div class="panel-grid">
+        <form class="glass-card form-card reveal" id="riskForm" aria-label="Lifestyle risk form">
+          <div class="form-row"><label>Sleep hours <input name="sleep" type="number" min="0" max="14" value="6.5" step="0.5"></label><label>Stress 1-10 <input name="stress" type="number" min="1" max="10" value="5"></label></div>
+          <div class="form-row"><label>Junk meals/week <input name="junkMeals" type="number" min="0" max="21" value="4"></label><label>Water L/day <input name="water" type="number" min="0" max="7" value="2.2" step="0.1"></label></div>
+          <button class="btn primary full" type="submit">Predict Lifestyle Risk</button>
+        </form>
+        <section class="glass-card reveal result-card" aria-live="polite"><h3 id="riskTitle">Run the predictor</h3><div class="risk-meter"><span id="riskBar"></span></div><div id="riskResult" class="meal-result empty-state">Your recommendations will appear here.</div><div id="missions" class="missions"></div></section>
+      </div>
+    </section>
+
+    <section class="section" id="weekly">
+      <div class="section-title reveal"><p class="badge">7-day plan generator</p><h2>Weekly Smart Menu</h2></div>
+      <div class="glass-card reveal"><button id="weeklyBtn" class="btn secondary">Generate Weekly Plan</button><div id="weeklyGrid" class="weekly-grid" aria-live="polite"></div></div>
+    </section>
+
+    <section class="section split" id="coach">
+      <div class="glass-card reveal"><p class="badge">Conversational AI</p><h2>Ask NutriFit Coach</h2><form id="coachForm" class="mini-form" aria-label="AI coach form"><label>Coach mode <select name="mode"><option value="supportive">Supportive</option><option value="strict">Strict trainer</option><option value="student">Student budget coach</option><option value="gym">Gym-focused</option></select></label><label>Your question <textarea name="message" rows="5" required placeholder="Ask: what should I eat before gym? high protein veg dinner?"></textarea></label><button class="btn primary full" type="submit">Ask AI Coach</button></form></div>
+      <div class="glass-card reveal chat-card" aria-live="polite"><h3>Coach Reply</h3><div id="coachReply" class="bubble">Ask anything about food habits, meals, protein, hydration or daily routine.</div></div>
+    </section>
+
+    <section class="section" id="nearby">
+      <div class="section-title reveal"><p class="badge">Google Places integration</p><h2>Find Healthy Food Nearby</h2></div>
+      <form id="nearbyForm" class="glass-card nearby-form reveal" aria-label="Nearby healthy food form"><input name="location" placeholder="Enter city/area e.g. Delhi, Saket" required><select name="query"><option value="healthy food restaurants">Healthy restaurants</option><option value="salad bowls">Salad bowls</option><option value="high protein meals">High protein meals</option><option value="smoothie juice healthy">Smoothies</option><option value="diet food tiffin">Diet tiffin</option></select><button class="btn primary" type="submit">Search</button></form>
+      <div id="placesResult" class="places-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="footer"><p>General wellness guidance only. For medical conditions, consult a qualified healthcare professional.</p></footer>
+  <script src="app.js"></script>
+</body>
+</html>
