@@ -332,7 +332,9 @@ app.post('/api/habit-missions', (req, res) => {
 app.use((req, res) => res.status(404).json({ error: 'Route not found' }));
 
 if (require.main === module) {
-  app.listen(PORT, () => console.log(`NutriFit AI Pro running on http://localhost:${PORT}`));
+  app.listen(PORT, "0.0.0.0", () => {
+    console.log(`NutriFit AI Pro running on port ${PORT}`);
+  });
 }
 
 module.exports = { app, calculateHealthProfile, scoreFood, predictRisk, localMealPlan };
